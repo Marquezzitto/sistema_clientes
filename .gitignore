@@ -1,0 +1,6 @@
+
+# dados reais: publique so a versao .enc
+*.json
+!cofre.json
+*.xlsx
+*.csv

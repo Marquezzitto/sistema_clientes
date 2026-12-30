@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Proteger dados</title>
+<style>body{font:16px/1.5 Inter,Arial,sans-serif;background:#0f172a;color:#f8fafc;max-width:620px;margin:0 auto;padding:32px 16px}label{display:block;margin:16px 0 6px;color:#cbd5e1}input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff}button{margin-top:20px;padding:12px 20px;border:0;border-radius:8px;background:#6366f1;color:#fff;font-weight:600;font-size:15px;cursor:pointer}#msg{margin-top:16px;white-space:pre-line}</style></head><body>
+<h1>Proteger dados</h1>
+<p>Use quando precisar atualizar um arquivo de dados. Tudo acontece neste navegador: nem a senha nem os arquivos são enviados para lugar nenhum.</p>
+<label for="cofre">1. Arquivo cofre.json do repositório</label><input id="cofre" type="file" accept=".json">
+<label for="arqs">2. Arquivos novos (ex.: clientes.json)</label><input id="arqs" type="file" accept=".json" multiple>
+<label for="senha">3. Senha do sistema</label><input id="senha" type="password">
+<button id="ir">Gerar arquivos protegidos</button><div id="msg" role="status"></div>
+<script>
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),$=i=>document.getElementById(i);
+$('ir').onclick=async()=>{const msg=$('msg');try{
+  const c=$('cofre').files[0],fs=[...$('arqs').files];if(!c||!fs.length||!$('senha').value){msg.textContent='Preencha os três campos.';return}
+  const m=JSON.parse(await c.text());
+  const fora=fs.filter(f=>!m.arquivos.includes(f.name));if(fora.length){msg.textContent='Nome não reconhecido: '+fora.map(f=>f.name).join(', ')+'\nUse um destes: '+m.arquivos.join(', ');return}
+  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode($('senha').value.trim()),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(m.sal),iterations:m.iteracoes},k0,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const l=b64(m.links);try{await crypto.subtle.decrypt({name:'AES-GCM',iv:l.slice(0,12)},k,l.slice(12))}catch(e){msg.textContent='Senha incorreta.';return}
+  for(const f of fs){JSON.parse((await f.text()).replace(/^\uFEFF/,''));const iv=crypto.getRandomValues(new Uint8Array(12));const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,await f.arrayBuffer());
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([iv,d]));a.download=f.name+'.enc';a.click()}
+  msg.textContent='Pronto. Envie para o GitHub só os arquivos .enc baixados.\nNunca envie o .json original.'}catch(e){msg.textContent='Não deu certo: o arquivo não é um JSON válido.'}};
+</script></body></html>

@@ -1,0 +1,11 @@
+{
+ "versao": 1,
+ "sal": "zjqGvpx4C4N7avVNrsEiiw==",
+ "iteracoes": 600000,
+ "arquivos": [
+  "atendimento_elo.json",
+  "clientes.json",
+  "historico_fixo.json"
+ ],
+ "links": "CmXYspRZDXgmE1+9K/hVgiau8NJ/RqTTdu7jkrneYsV4cL34Q+whu0adZK6bi3N35QvIA2UXMs//oWLyjdtvfyqv+hUKmdK1U7+silRDmp8PzI6zBjIp+u99DzMip9W67+rJdA8ZYF7/l163GZRVIGK+v11HT1zv5/Ac0TZf+v1aRdmlNN5PkYy/HVHBKxVjroRmxlfd0BsgkI34oThQZBltACi8EkNwErSzi6bx0HXn1wMyV2mJHgaMvEXHGB9pkJ9KQ9+ZLXS5Z6Ss/luLumQGvOF5zdJF/JfZOtG9f7ArMSZ+0DAPon6aczSHbGDkHG0auBD9guFMTeaasxCp59m4LMsQcrLAYxOpaQG4YtB0vxTOBXwNtHotOG5i3ZAk3eOxepQ1t8Q9K/OfG2nYEVrX1Zk4v+V3T96DHIhE92aMlv6w4ingwuBzOQmHOKnYykFlJ3I0WvzYmzG9suRr2K+gPnMGkY2drgSWKNYQD9rtAlXja3m19IetpIx3tTcMF6P/OB8qVuY43UqtjNCbN0AzdTsUWdotGLjlexG5aHxxBdNrHIBWlNDXRtWuSFF2YYmnuWx3GDyVLwcFDdVl9BKrRqKKuecZ78RvwFCm56aIIiM="
+}
